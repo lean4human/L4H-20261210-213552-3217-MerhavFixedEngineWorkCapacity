@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-213552-3217-MerhavFixedEngineWorkCapacity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For some finite alphabet $A$ with at least two symbols, does there exist a positive resource pair $(m,s)$ and one engine $E\\in\\mathcal E(m,s)$ such that, for every deterministic one-sided input tape $x\\in A^{\\mathbb N}$,\n$$\n\\liminf_{J\\to\\infty}w_J(E,x)=C(x)?\n$$\nThe same engine, including its joint initial memory law, is chosen before the input tape and its prefix length.",
+          "title": "Can a single fixed information engine attain work capacity on every tape?",
+          "value": "The question tests whether a single autonomous engine with fixed block length and memory can realize the same capacity as a supremum taken over resource pairs and over engines chosen separately for each finite prefix."
+        },
+        "zh": {
+          "statement": "是否存在一个至少含两个符号的有限字母表 $A$、一对正整数资源参数 $(m,s)$ 和一个引擎 $E\\in\\mathcal E(m,s)$，使得对该字母表上的每条确定性单边输入带 $x\\in A^{\\mathbb N}$ 都有\n$$\n\\liminf_{J\\to\\infty}w_J(E,x)=C(x)?\n$$\n在选定输入带及其前缀长度之前，就选定同一个引擎及其联合初始记忆分布。",
+          "title": "单个固定信息引擎能否在所有输入带上达到功容量？",
+          "value": "这道题检验固定分段长度和记忆上限的单个自治引擎能否达到同一功容量。该容量允许在各资源参数对上取上确界，并对每个有限前缀分别选择引擎。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Neri Merhav"
+        ],
+        "locator": "arXiv:2611.33984v1, Section 9, “Open problems,” final question, printed p. 23. The capacity is defined in Section 3, Definition 1, Eq. (3.3).",
+        "path": "README.md",
+        "prior_credit": "Neri Merhav posed the question and expected a negative answer. His Theorem 4 obtains universal attainment in the limit of a sequence of engines with increasing block length. The Trureturing contributors established the finite-time refutation in Theorem 1.12.",
+        "revision": "dc704cf70f6e0807eeedb092bb04bb7d238cac40",
+        "sha256": "62cb56595bf802b9ecda5b2a22dce20503db95f402b1c00e93b959831df0ba7f"
+      },
+      "state": "preparing",
+      "target_digest": "351656b8fefe6d13cbe6d1e58258cc30ce126511f768cabde05f1172ec1726fd"
+    }
+  }
 }
