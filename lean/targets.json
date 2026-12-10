@@ -24,6 +24,30 @@
           "value": "这道题检验固定分段长度和记忆上限的单个自治引擎能否达到同一功容量。该容量允许在各资源参数对上取上确界，并对每个有限前缀分别选择引擎。"
         }
       },
+      "review": {
+        "boundary_cases": "The alphabet excludes empty and singleton cases. The aligned prefix counts are eventually positive. The zero-time kernel is the identity, and the budget of one allows singleton memory. The empty cascade has zero work, as does an inert singleton-memory stage.",
+        "correspondence": {
+          "conclusion": "The registered claim asks for equality between one engine’s lower limiting work rate and capacity on every tape of the selected alphabet.",
+          "correspondence": "Choosing an alphabet, resources and engine before quantifying over tapes encodes the registered existential closure. The two forms of the work rate agree after thermal normalization, and the capacity keeps the same order of limits and suprema.",
+          "definitions": "A stage is a finite-state continuous-time Gibbs-reversible process on the current aligned block and its active memory. The class bounds the size of the product of all stage memories.",
+          "hypotheses": "The alphabet has at least two letters, the resource pair consists of positive integers, and the cascade has fixed finite nonnegative durations and a normalized input-independent initial memory law.",
+          "reviewer": "site-review-DgKvaL0Bcq-o7-4VSSCRvsePuTruXQTQ6DCepGN9iBw",
+          "scope": "The paper poses the question for its standing alphabet with at least two letters. The frozen statement takes the existential closure over such finite alphabets in universe zero. The pinned refutation gives a negative answer for each eligible alphabet in the autonomous finite-time model.",
+          "source_statement": "The final question in the Open problems paragraph of Section 9 asks whether some single engine in a fixed class can attain work capacity for every tape. Equation 3.3 supplies the capacity."
+        },
+        "dependencies": "The formal statement uses the frozen engine, stage, probability, work-rate and capacity definitions. The proposed reading relies on the paper’s definitions and its autonomous model, independently of the later proof.",
+        "domains": "Finite alphabets, positive natural resource bounds and deterministic one-sided tapes index the claim. Rates, energies and times are real, and the capacity and lower limits use extended real values.",
+        "evidence": {
+          "audit_sha256": "27e589b1b9cdd81d2ba4030888316294a90a0a09428fb7fc6b2470067e15beda",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8dda9b3f5a1cc738adbdae623a7ddab932419178abb73fad21e8ad76867de8c0"
+        },
+        "nonvacuity": "A binary alphabet and a one-stage singleton-memory reversible cascade give admissible objects. Constant tapes exist for all eligible alphabets and lie inside the universal tape domain.",
+        "preparer": "site-publication-dc704cf70f6e0807eeedb092bb04bb7d238cac40",
+        "reviewer": "site-review-DgKvaL0Bcq-o7-4VSSCRvsePuTruXQTQ6DCepGN9iBw",
+        "source_sha256": "62cb56595bf802b9ecda5b2a22dce20503db95f402b1c00e93b959831df0ba7f",
+        "target_digest": "351656b8fefe6d13cbe6d1e58258cc30ce126511f768cabde05f1172ec1726fd"
+      },
       "source": {
         "authors": [
           "Neri Merhav"
@@ -34,7 +58,7 @@
         "revision": "dc704cf70f6e0807eeedb092bb04bb7d238cac40",
         "sha256": "62cb56595bf802b9ecda5b2a22dce20503db95f402b1c00e93b959831df0ba7f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "351656b8fefe6d13cbe6d1e58258cc30ce126511f768cabde05f1172ec1726fd"
     }
   }
