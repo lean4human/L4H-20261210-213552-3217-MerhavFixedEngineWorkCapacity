@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The singleton and empty alphabets are excluded. Each tape prefix used asymptotically contains an integer number of whole blocks and the resources remain fixed in the lower limit.",
+      "clause": "fixed-engine-attainment",
+      "conclusion": "The requested positive proposition is equality between the fixed engine’s work-rate lower limit and that tape’s capacity on every tape. This is the proposition whose negation answers Merhav’s question.",
+      "definitions": "A deterministic one-sided tape is a function from the naturals to the alphabet. Starting the index at zero simply shifts the paper’s first-symbol index from one.",
+      "dependencies": "The statement uses the frozen definitions of the engine class, rate and capacity. It places no additional hypothesis on tape entropy, frequency, or randomness.",
+      "hypotheses": "The finite alphabet has at least two letters by the paper’s standing assumption. The registered sentence binds the alphabet existentially and Lean supplies explicit finiteness, decidability and nonemptiness witnesses.",
+      "nonvacuity": "There are finite alphabets with two letters, positive resource pairs, and constant tapes in the universal domain. The existence of such inputs does not decide universal attainment.",
+      "quantifiers": "For one chosen finite alphabet, positive natural resource parameters and a single class member are chosen before the universal quantifier over deterministic tapes. The filter limit is inside that universal quantifier.",
+      "scope_and_credit": "Merhav poses the question in Section 9, with the standing alphabet specified in Section 2. The frozen existential allows any eligible alphabet. The pinned theorem rules out an attaining engine for every such alphabet.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Budget one forces all stage memory sets to be singletons. The Lean stage count includes zero, whose singleton product memory and zero work also occur for an inert one-stage engine.",
+      "clause": "cascade-memory-budget",
+      "conclusion": "Class membership imposes the joint memory bound and gives a fixed ordered cascade. The optimization is over exactly the engines represented by that subtype.",
+      "definitions": "The engine class is a subtype that bounds the cardinality of the dependent product over stage memories. For finite stage memories, this is their product of cardinalities.",
+      "dependencies": "The engine supplies the stage count and memory instances. The cardinal bound uses those instances on the finite dependent product.",
+      "hypotheses": "One common block length is used for all stages. The active stage acts on a block of that length together with its own internal state, as specified in the engine generator field.",
+      "nonvacuity": "A one-stage reversible engine with one internal state gives a class member for every positive memory budget and positive block length.",
+      "quantifiers": "For each fixed block length and budget, a class member can have any finite stage count. Every stage has a separate finite, nonempty internal state space.",
+      "scope_and_credit": "The cascade, aligned stages and product budget come from Merhav’s Section 3, pages 6 to 8, including Definition 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero time gives the identity kernel. The generator permits reducible dynamics under the detailed-balance condition. The connected construction in the paper gives lawful members of this class.",
+      "clause": "reversible-finite-dynamics",
+      "conclusion": "The endpoint kernel is the matrix exponential of the duration times the rate matrix. The ratchet constructor uses that kernel for the work law and certifies a positive diagonal floor.",
+      "definitions": "Lean stores dimensionless energies by dividing the physical energy by the positive thermal scale. Nonnegative off-diagonal entries and zero row sums encode a continuous-time Markov generator.",
+      "dependencies": "The frozen generator and ratchet definitions supply off-diagonal signs, row sums, balance, the exponential kernel and nonnegative times. Positive thermal scaling leaves the normalized rate unchanged.",
+      "hypotheses": "The stage generator satisfies Gibbs detailed balance with the unnormalized exponential weights. The engine requires the real duration to be nonnegative and uses a time-homogeneous kernel.",
+      "nonvacuity": "Full-support Gibbs weights are positive for all finite real energies. A one-stage complete-graph reversible generator with singleton memory provides a concrete positive-time instance.",
+      "quantifiers": "Each stage has a separately fixed real energy function, finite-state generator and finite interaction time. Detailed balance is required for every pair of states of that stage.",
+      "scope_and_credit": "Merhav’s Section 3 and Appendix C supply the Gibbs weights, arbitrary detailed-balance rates and finite-time kernel. Lemma C.6 treats complete relaxation as a limit approximated by finite durations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Duration zero gives the identity endpoint. A stage with no inactive memory acts on its block and its own memory alone.",
+      "clause": "finite-endpoints-and-stage-lift",
+      "conclusion": "The endpoint updates the current block and active memory. The updated block is then available to the next stage of the cascade.",
+      "definitions": "The kernel is the matrix exponential of the generator multiplied by elapsed time. The lift pairs the block with the active memory and retains the inactive memories.",
+      "dependencies": "Generator.ratchet constructs the endpoint. The lift and ordered finiteTimeStages definitions identify how the active block and memory appear in the joint state.",
+      "hypotheses": "The finite Markov process has nonnegative duration and Gibbs detailed balance. Inactive memory coordinates are retained throughout the stage.",
+      "nonvacuity": "A single-stage positive-time reversible chain with singleton memory has a well-defined transition law and is a member of any positive memory class.",
+      "quantifiers": "Each stage has its own fixed real duration and generator. The cascade uses the endpoint of each stage in increasing stage order for each aligned block.",
+      "scope_and_credit": "Merhav gives the per-stage model in Section 3. Appendix D, Equation D.1, specifies the lifted transition probabilities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A load or a stage with no energy change contributes zero. The initial scratch block is overwritten at the first deterministic load.",
+      "clause": "stage-order-and-work",
+      "conclusion": "The work contribution is the final energy minus the initial energy in the active stage. Summing these endpoint increments gives the total dimensionless path work.",
+      "definitions": "The load step replaces the current block while retaining the memory vector. The stage lift combines the active block and memory with the unchanged inactive memories.",
+      "dependencies": "The load and cycle-list definitions realize the switch. Cycle.work and pathWork specify the increment and aggregation. The stage lift supplies the coordinate-retention rule.",
+      "hypotheses": "The model assumes an autonomous fixed energy landscape at each stage, the same alignment for every stage, and a zero-work switch between input blocks.",
+      "nonvacuity": "For a single stage the ordering is immediate, and the same construction supports any finite list of stages and positive number of aligned blocks.",
+      "quantifiers": "Within each aligned block the stages are applied in increasing index order. A stage updates just the block and its active memory and retains the remaining coordinates.",
+      "scope_and_credit": "The endpoint sign comes from Section 3, page 7. Appendix D, page 25, establishes the segment-first order and inactive coordinate retention in Eq. D.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a singleton joint memory space the only mass is one. A memory vector of zero mass contributes zero to the expectation.",
+      "clause": "fixed-joint-initial-memory-law",
+      "conclusion": "All tapes use the same initialization for a proposed attaining engine. In the prefixwise capacity optimization each competing engine brings its own law.",
+      "definitions": "The law assigns a real mass to every vector of stage memories. Its fields require nonnegative masses with sum equal to one.",
+      "dependencies": "The Engine fields initial, initial_nonneg and initial_sum supply the distribution. The work rate passes initial to the finite path expectation.",
+      "hypotheses": "Initialization is independent of the input. The law can correlate different stages and can put zero mass on some memory vectors.",
+      "nonvacuity": "The finite product of nonempty stage memories has a vector at which unit mass can be placed, yielding an admissible initial law.",
+      "quantifiers": "The joint initial law is stored in the fixed engine selected before the universal tape quantifier. Every prefix expectation uses that same law for that engine.",
+      "scope_and_credit": "Merhav’s Appendix D, Lemma D.7, allows an arbitrary initial ratchet-state distribution independent of the input. Lean stores the whole distribution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero blocks Lean totalizes division. Each at-top lower limit depends only on the eventual tail of positive block counts.",
+      "clause": "aligned-expected-work-rate",
+      "conclusion": "The frozen work rate is the expected physical extracted work per symbol in units of the thermal energy. The conversion to dimensionless energies has already accounted for that thermal factor.",
+      "definitions": "The aligned prefix length in symbols is the resource block length times the number of blocks. Lean averages dimensionless path work and divides by that symbol count.",
+      "dependencies": "The rate uses alignedBlocks, meanWork, and the stored initial law. The load step overwrites the scratch block before processing any positive prefix.",
+      "hypotheses": "The physically interpreted prefixes have a positive block count. The initial memory law is normalized and nonnegative on the entire memory product, so it may correlate stage memories.",
+      "nonvacuity": "The engine’s finite path space has a normalized initial law and stochastic transition matrices. In particular, a singleton memory has its unit-mass initial distribution.",
+      "quantifiers": "For each fixed engine and tape, the finite-prefix expectation ranges over the initial memory vector and the random transitions of the physical cascade.",
+      "scope_and_credit": "Definition 1 of Merhav uses expected work divided by prefix length and thermal energy. Appendix D, page 26, permits an input-independent joint initial distribution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Since the block length is positive, letting the block count tend to infinity is equivalent to taking prefix lengths along multiples of that block length.",
+      "clause": "capacity-and-prefix-optimization",
+      "conclusion": "The inner lower limit is the class capacity, and the outer supremum gives the unrestricted work capacity named on the right side of the attainment equality.",
+      "definitions": "The prefixwise rate is lifted from real to extended real values for taking each supremum and the lower limit. The positive resources are implemented as natural-number subtypes.",
+      "dependencies": "The frozen classCapacity uses an indexed supremum over EngineClass under Filter.liminf. The capacity definition applies the two outer indexed suprema.",
+      "hypotheses": "At a given prefix, competitors share the same block length and memory budget. Both the prefix data and its length may enter the choice of competitor.",
+      "nonvacuity": "For every admissible positive pair the competitor class is populated by a single-stage singleton-memory engine. The positive resource subtypes include one.",
+      "quantifiers": "At each positive resource pair, the supremum over competitors is inside the lower limit in prefix length. The capacity then takes the supremum over positive resource pairs.",
+      "scope_and_credit": "The nesting is Merhav’s Definition 1 and Eq. 3.3 on page 8. Theorem 4 and Eq. 6.4 concern a family with growing block length and a further outer limit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8dda9b3f5a1cc738adbdae623a7ddab932419178abb73fad21e8ad76867de8c0",
+  "repository": "lean4human/L4H-20261210-213552-3217-MerhavFixedEngineWorkCapacity",
+  "reviewer_operation": "site-review-DgKvaL0Bcq-o7-4VSSCRvsePuTruXQTQ6DCepGN9iBw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight clauses account for Merhav’s final question in Section 9, the standing alphabet and tape in Section 2, the stage model and Definition 1 in Section 3, and the joint dynamics and initial law in Appendix D. The fixed witness is chosen before the universal tape quantifier. The capacity keeps both resource suprema and the prefixwise engine optimization in the source order. Theorem 4 concerns a sequence of engines with growing block lengths. The memory and typical-input questions have separate source coordinates.",
+  "source_digest": "62cb56595bf802b9ecda5b2a22dce20503db95f402b1c00e93b959831df0ba7f",
+  "target_id": "proposition"
+}
