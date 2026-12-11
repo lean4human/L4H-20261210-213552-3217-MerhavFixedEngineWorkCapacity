@@ -48,8 +48,16 @@ private theorem MerhavCapacity.pathValues_eq {X : Type*} [Fintype X] [DecidableE
     intro x p
     change X × MerhavCapacity.Path X cycles.length at p
     obtain ⟨y, tail⟩ := p
-    dsimp only
-    rw [MerhavCapacity.pathToUpstream_succ_cast hrest.length_eq y tail]
+    let q := cast (congrArg (UpstreamPath X) (List.Forall₂.cons hcycle hrest).length_eq)
+      (MerhavCapacity.pathToUpstream X (cycle :: cycles).length (y, tail))
+    have hq : q = (y, cast (congrArg (UpstreamPath X) hrest.length_eq)
+        (MerhavCapacity.pathToUpstream X cycles.length tail)) :=
+      MerhavCapacity.pathToUpstream_succ_cast hrest.length_eq y tail
+    change MerhavCapacity.pathProbability (cycle :: cycles) x (y, tail) =
+        upstreamPathProbability (upCycle :: upstream) x q ∧
+      MerhavCapacity.pathWork (cycle :: cycles) x (y, tail) =
+        upstreamPathWork (upCycle :: upstream) x q
+    rw [hq]
     obtain ⟨hprob, hwork⟩ := ih y tail
     constructor
     · simp only [MerhavCapacity.pathProbability, upstreamPathProbability, hcycle.1, hprob]
